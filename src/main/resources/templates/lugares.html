@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lugares - Ruta Opita</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f7;
+            color: #222;
+        }
+
+        header {
+            background-color: #217346;
+            color: white;
+            text-align: center;
+            padding: 28px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        .contenedor {
+            width: 85%;
+            margin: 38px auto;
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        .encabezado-tabla {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #217346;
+            margin: 0;
+        }
+
+        .botones-superiores {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-nuevo {
+            background-color: #217346;
+        }
+
+        .btn-usuarios {
+            background-color: #34495e;
+        }
+
+        .btn-editar {
+            background-color: #e6a700;
+        }
+
+        .btn-eliminar {
+            background-color: #c0392b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #217346;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .acciones {
+            white-space: nowrap;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 35px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        @media (max-width: 900px) {
+
+            .contenedor {
+                width: 96%;
+                overflow-x: auto;
+            }
+
+            .encabezado-tabla {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Ruta Opita</h1>
+    <p>Gestión de lugares turísticos del Huila</p>
+</header>
+
+<div class="contenedor">
+
+    <div class="encabezado-tabla">
+
+        <h2>Lugares registrados</h2>
+
+        <div class="botones-superiores">
+
+            <a class="btn btn-nuevo"
+               th:href="@{/lugares/nuevo}">
+                + Nuevo lugar
+            </a>
+
+            <a class="btn btn-usuarios"
+               th:href="@{/usuarios}">
+                Usuarios
+            </a>
+
+        </div>
+
+    </div>
+
+    <table th:if="${lugares != null and !lugares.isEmpty()}">
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Municipio</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="lugar : ${lugares}">
+
+            <td th:text="${lugar.id}"></td>
+
+            <td th:text="${lugar.nombre}"></td>
+
+            <td th:text="${lugar.municipio}"></td>
+
+            <td th:text="${lugar.categoria}"></td>
+
+            <td th:text="${lugar.descripcion}"></td>
+
+            <td class="acciones">
+
+                <a class="btn btn-editar"
+                   th:href="@{/lugares/editar/{id}(id=${lugar.id})}">
+                    Editar
+                </a>
+
+                <a class="btn btn-eliminar"
+                   th:href="@{/lugares/eliminar/{id}(id=${lugar.id})}"
+                   onclick="return confirm('¿Seguro que deseas eliminar este lugar?');">
+                    Eliminar
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="vacio"
+         th:if="${lugares == null or lugares.isEmpty()}">
+
+        No hay lugares registrados.
+
+    </div>
+
+</div>
+
+<footer>
+    Ruta Opita - Aplicación Web con Spring Boot
+</footer>
+
+</body>
+</html>

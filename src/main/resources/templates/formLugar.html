@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title th:text="${lugar.id != null ? 'Editar lugar - Ruta Opita' : 'Nuevo lugar - Ruta Opita'}">
+        Lugar - Ruta Opita
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f7;
+            color: #333;
+        }
+
+        header {
+            background-color: #217346;
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        .contenedor {
+            width: 650px;
+            max-width: 92%;
+            margin: 40px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #217346;
+            text-align: center;
+        }
+
+        .grupo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #217346;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .ayuda {
+            display: block;
+            color: #666;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .error {
+            display: block;
+            color: #c0392b;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-guardar {
+            background-color: #217346;
+        }
+
+        .btn-cancelar {
+            background-color: #777;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Ruta Opita</h1>
+
+    <p th:text="${lugar.id != null ? 'Modificar lugar turístico' : 'Registrar nuevo lugar'}">
+        Gestión de lugares turísticos
+    </p>
+
+</header>
+
+<div class="contenedor">
+
+    <h2 th:text="${lugar.id != null ? 'Editar lugar' : 'Registrar nuevo lugar'}">
+        Lugar
+    </h2>
+
+    <form th:action="@{/lugares/guardar}"
+          th:object="${lugar}"
+          method="post">
+
+        <input type="hidden"
+               th:field="*{id}">
+
+        <div class="grupo">
+
+            <label for="nombre">
+                Nombre del lugar
+            </label>
+
+            <input type="text"
+                   id="nombre"
+                   th:field="*{nombre}"
+                   required
+                   minlength="3"
+                   maxlength="100"
+                   placeholder="Ejemplo: Desierto de la Tatacoa">
+
+            <span class="ayuda">
+                Entre 3 y 100 caracteres.
+            </span>
+
+            <span class="error"
+                  th:if="${#fields.hasErrors('nombre')}"
+                  th:errors="*{nombre}">
+            </span>
+
+        </div>
+
+        <div class="grupo">
+
+            <label for="municipio">
+                Municipio
+            </label>
+
+            <input type="text"
+                   id="municipio"
+                   th:field="*{municipio}"
+                   required
+                   minlength="3"
+                   maxlength="100"
+                   placeholder="Ejemplo: Villavieja">
+
+            <span class="ayuda">
+                Entre 3 y 100 caracteres.
+            </span>
+
+            <span class="error"
+                  th:if="${#fields.hasErrors('municipio')}"
+                  th:errors="*{municipio}">
+            </span>
+
+        </div>
+
+        <div class="grupo">
+
+            <label for="categoria">
+                Categoría
+            </label>
+
+            <select id="categoria"
+                    th:field="*{categoria}"
+                    required>
+
+                <option value="">
+                    Seleccione una categoría
+                </option>
+
+                <option value="Naturaleza">
+                    Naturaleza
+                </option>
+
+                <option value="Cultura">
+                    Cultura
+                </option>
+
+                <option value="Gastronomia">
+                    Gastronomía
+                </option>
+
+                <option value="Aventura">
+                    Aventura
+                </option>
+
+                <option value="Historia">
+                    Historia
+                </option>
+
+            </select>
+
+            <span class="ayuda">
+                Seleccione una categoría para el lugar.
+            </span>
+
+            <span class="error"
+                  th:if="${#fields.hasErrors('categoria')}"
+                  th:errors="*{categoria}">
+            </span>
+
+        </div>
+
+        <div class="grupo">
+
+            <label for="descripcion">
+                Descripción
+            </label>
+
+            <textarea id="descripcion"
+                      th:field="*{descripcion}"
+                      required
+                      minlength="10"
+                      maxlength="500"
+                      placeholder="Escriba una descripción del lugar turístico">
+            </textarea>
+
+            <span class="ayuda">
+                Entre 10 y 500 caracteres.
+            </span>
+
+            <span class="error"
+                  th:if="${#fields.hasErrors('descripcion')}"
+                  th:errors="*{descripcion}">
+            </span>
+
+        </div>
+
+        <div class="botones">
+
+            <button class="btn btn-guardar"
+                    type="submit"
+                    th:text="${lugar.id != null ? 'Actualizar' : 'Guardar'}">
+                Guardar
+            </button>
+
+            <a class="btn btn-cancelar"
+               th:href="@{/lugares}">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<footer>
+    Ruta Opita - Aplicación Web con Spring Boot
+</footer>
+
+</body>
+</html>

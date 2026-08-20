@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title th:text="${nombreAnterior != null and !nombreAnterior.isBlank()
+                     ? 'Editar usuario - Ruta Opita'
+                     : 'Nuevo usuario - Ruta Opita'}">
+        Usuario - Ruta Opita
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f7;
+        }
+
+        header {
+            background-color: #217346;
+            color: white;
+            text-align: center;
+            padding: 28px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        .contenedor {
+            width: 520px;
+            max-width: 90%;
+            margin: 40px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #217346;
+        }
+
+        .grupo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #217346;
+        }
+
+        .ayuda {
+            display: block;
+            margin-top: 6px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .error {
+            display: block;
+            margin-top: 6px;
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-guardar {
+            background-color: #217346;
+        }
+
+        .btn-cancelar {
+            background-color: #777;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Ruta Opita</h1>
+
+    <p th:text="${nombreAnterior != null and !nombreAnterior.isBlank()
+                 ? 'Modificar usuario'
+                 : 'Registrar nuevo usuario'}">
+        Gestión de usuarios
+    </p>
+
+</header>
+
+<div class="contenedor">
+
+    <h2 th:text="${nombreAnterior != null and !nombreAnterior.isBlank()
+                 ? 'Editar usuario'
+                 : 'Nuevo usuario'}">
+        Usuario
+    </h2>
+
+    <form th:action="@{/usuarios/guardar}"
+          th:object="${usuario}"
+          method="post">
+
+        <input type="hidden"
+               name="nombreAnterior"
+               th:value="${nombreAnterior}">
+
+        <div class="grupo">
+
+            <label for="nombre">
+                Nombre de usuario
+            </label>
+
+            <input type="text"
+                   id="nombre"
+                   th:field="*{nombre}"
+                   required
+                   minlength="3"
+                   maxlength="50"
+                   pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ0-9_ ]+"
+                   title="Use entre 3 y 50 caracteres. Solo letras, números, espacios o guion bajo.">
+
+            <span class="ayuda">
+                Entre 3 y 50 caracteres.
+            </span>
+
+            <span class="error"
+                  th:if="${#fields.hasErrors('nombre')}"
+                  th:errors="*{nombre}">
+            </span>
+
+        </div>
+
+        <div class="grupo">
+
+            <label for="clave">
+                Clave
+            </label>
+
+            <input type="password"
+                   id="clave"
+                   th:field="*{clave}"
+                   required
+                   minlength="6"
+                   maxlength="50">
+
+            <span class="ayuda">
+                Mínimo 6 caracteres.
+            </span>
+
+            <span class="error"
+                  th:if="${#fields.hasErrors('clave')}"
+                  th:errors="*{clave}">
+            </span>
+
+        </div>
+
+        <div class="botones">
+
+            <button class="btn btn-guardar"
+                    type="submit">
+
+                Guardar
+
+            </button>
+
+            <a class="btn btn-cancelar"
+               th:href="@{/usuarios}">
+
+                Cancelar
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<footer>
+    Ruta Opita - Aplicación Web con Spring Boot
+</footer>
+
+</body>
+
+</html>
