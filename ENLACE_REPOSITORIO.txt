@@ -1,0 +1,16 @@
+REPOSITORIO GITHUB - RUTA OPITA SPRING BOOT
+
+Proyecto: Ruta Opita
+Evidencia: GA7-220501096-AA3-EV02
+
+Enlace del repositorio:
+https://github.com/enduromonje-sys/rutaopita-springboot
+
+Tecnologías utilizadas:
+- Java
+- Spring Boot
+- Spring Data JPA
+- Thymeleaf
+- MySQL
+- Maven
+- Git y GitHub
