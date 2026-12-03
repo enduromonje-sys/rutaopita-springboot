@@ -1,70 +1,34 @@
-# Ruta Opita - Spring Boot
+# Ruta Opita
 
-Aplicación web para la gestión de lugares turísticos y usuarios del proyecto Ruta Opita.
+Ruta Opita es un proyecto que estoy desarrollando durante mi formación en Análisis y Desarrollo de Software en el SENA. Su finalidad es gestionar información sobre los lugares turísticos del Huila.
 
-## Evidencia
+## Herramientas utilizadas
 
-GA7-220501096-AA3-EV02 - Módulos de software codificados y probados.
+- Java y Spring Boot.
+- Eclipse.
+- MySQL.
+- HTML, CSS y Thymeleaf.
+- Git y GitHub.
 
-## Tecnologías utilizadas
+## Funcionamiento del proyecto
 
-- Java
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Thymeleaf
-- Hibernate
-- MySQL
-- Maven
-- HTML
-- CSS
-- Git y GitHub
-- Eclipse IDE
+Actualmente el sistema cuenta con dos módulos principales:
 
-## Arquitectura del proyecto
+- **Lugares turísticos:** permite consultar, registrar, editar y eliminar lugares.
+- **Usuarios:** permite registrar, consultar, modificar y eliminar usuarios.
 
-El proyecto utiliza una arquitectura por capas:
+También cuenta con validaciones para evitar que se ingresen datos incorrectos o campos vacíos.
 
-- Controller: recibe las solicitudes del usuario.
-- Service: contiene la lógica de negocio.
-- Repository: realiza el acceso a datos mediante Spring Data JPA.
-- Model: contiene las entidades del sistema.
-- Templates: contiene las interfaces desarrolladas con Thymeleaf.
+## Organización del código
 
-## Gestión de lugares
+El proyecto está dividido en los paquetes controller, service, repository y model, con el fin de mantener el código organizado y facilitar futuras modificaciones.
 
-- Listar lugares turísticos.
-- Registrar nuevos lugares.
-- Editar lugares.
-- Eliminar lugares.
-- Validar campos obligatorios.
-- Validar longitud de los datos ingresados.
+La información se almacena en una base de datos MySQL llamada `ruta_opita`.
 
-## Gestión de usuarios
+## Control de versiones
 
-- Listar usuarios.
-- Registrar usuarios.
-- Editar usuarios.
-- Eliminar usuarios.
-- Validar nombre de usuario.
-- Validar longitud mínima de la clave.
+Utilizo Git y GitHub para guardar los cambios que voy realizando durante el desarrollo del proyecto.
 
-## Base de datos
+## Evidencia SENA
 
-La aplicación utiliza MySQL con la base de datos:
-
-ruta_opita
-
-La contraseña de conexión se configura mediante la variable de entorno DB_PASSWORD y no se almacena directamente en el repositorio.
-
-## Pruebas realizadas
-
-Se realizaron pruebas de creación, consulta, modificación, eliminación y validación de datos, comprobando el funcionamiento del CRUD del sistema.
-
-## Repositorio
-
-https://github.com/enduromonje-sys/rutaopita-springboot
-
-## Proyecto
-
-Ruta Opita - Aplicación Web con Spring Boot
+GA7-220501096-AA3-EV02 – Módulos de software codificados y probados.
